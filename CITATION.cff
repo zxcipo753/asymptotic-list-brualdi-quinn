@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this work."
+title: "Sharp asymptotic list strong edge coloring of bipartite graphs"
+type: software
+version: 1.0.0
+date-released: "2026-12-10"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - strong edge coloring
+  - list coloring
+  - bipartite graphs
+  - induced matchings
+  - probabilistic method
+preferred-citation:
+  type: unpublished
+  title: "Sharp asymptotic list strong edge coloring of bipartite graphs"
+  year: 2026
+  month: 12
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"

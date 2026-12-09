@@ -1,0 +1,30 @@
+{
+  "title": "Sharp asymptotic list strong edge coloring of bipartite graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For a finite simple bipartite graph with maximum degrees a ≥ b ≥ 1 on its two sides, the list strong chromatic index is at most ⌈(1 + ε)ab⌉ for all sufficiently large a in terms of ε. The estimate holds uniformly in b and in graph order. Complete bipartite graphs attain the leading constant.</p><p>A bounded-radius random assignment gives each edge an expected share of at least (1 − o(1))/(ab) with individual shares at most 1/K whenever K = o(a). An identity for components of sampled neighborhoods controls the load and the probability of winning a packet. Independent color samples yield a strong list coloring by the local lemma and Hall's theorem.</p><p>The finite share cost is determined on blow-ups of crowns. The five-by-five crown is a vertex-minimal obstruction at K = a/2, with cost 5/4 and a smallest obstructing support of 16 edges.</p>",
+  "keywords": [
+    "strong edge coloring",
+    "list coloring",
+    "bipartite graphs",
+    "induced matchings",
+    "probabilistic method"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

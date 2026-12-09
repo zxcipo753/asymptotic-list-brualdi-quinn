@@ -1,0 +1,1051 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.55in,centering,headheight=14pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr,flafter,needspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}
+  {\LARGE\@title\par}\vskip .8em
+  {\large\lineskip .4em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \vskip .45em {\normalsize\@date\par}
+\end{center}\vskip .3em}
+\makeatother
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true]{hyperref}
+\definecolor{linkblue}{HTML}{224D64}
+\definecolor{sea}{HTML}{206D70}
+\definecolor{ink}{HTML}{243B49}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape List strong edge coloring of bipartite graphs}
+\fancyhead[R]{\small Q. Peng and P. Wu}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\good}{\mathcal G}
+\newcommand{\chls}{\chi'_{\ell,s}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\hypersetup{pdftitle={Sharp asymptotic list strong edge coloring of bipartite graphs},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={List coloring and induced matchings}}
+\title{\bfseries Sharp asymptotic list strong edge coloring\\ of bipartite graphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every finite simple bipartite graph with maximum degrees
+\(a\ge b\ge1\) on its two sides admits a strong edge coloring from arbitrary
+lists of size \(\lceil(1+\varepsilon)ab\rceil\), once \(a\) is sufficiently
+large in terms of \(\varepsilon\). The bound is uniform in \(b\) and in the
+order of the graph. Complete bipartite graphs attain the leading constant.
+For a single color we construct a random collection of mutually compatible
+stars, assigning each edge an expected share of at least
+\((1-o(1))/(ab)\), with individual shares bounded by \(1/K\) whenever
+\(K=o(a)\). A conditional identity for components of sampled neighborhoods
+controls both the load of a star and the chance that it receives a given
+group of leaves. The construction has bounded randomness radius for fixed
+accuracy. We also determine the exact share cost on blow-ups of crowns
+and exhibit a ten-vertex obstruction at \(K=a/2\).
+\end{abstract}
+
+\smallskip
+{\small\noindent\textit{2020 Mathematics Subject Classification.} Primary 05C15.
+Secondary 05C70, 05D40.\par
+\noindent\textit{Keywords.} Strong edge coloring, list coloring, induced matching,
+bipartite graph, Lov\'asz local lemma.\par}
+
+\section{The product bound}\label{sec:intro}
+All \(ab\) edges of \(K_{b,a}\) must have different colors in a strong
+edge coloring. Brualdi and Quinn Massey~\cite{bqm} conjectured that
+the same palette size suffices for every bipartite graph of maximum
+degrees \(a,b\) on its two sides. We allow each edge its own list of
+available colors.
+
+Two edges \emph{conflict} if they meet or an edge joins their endpoint
+sets. A strong coloring assigns distinct colors to conflicting edges,
+so every color class is an induced matching. Its list analogue
+\(\chls(G)\) is the least \(q\) for which a strong coloring exists
+from every assignment of at least \(q\) colors per edge. Throughout,
+\(G=(A,B;E)\) is a nonempty finite simple bipartite graph with side
+maximum degrees \(a=\Delta_A\ge b=\Delta_B\ge1\), exchanging sides
+when necessary.
+
+\begin{theorem}[Asymptotic list Brualdi--Quinn Massey bound]\label{thm:list}
+For every \(\varepsilon>0\) there is an \(a_0(\varepsilon)\) such that
+if \(a\ge a_0(\varepsilon)\), then
+\[
+                \chls(G)\le \lceil(1+\varepsilon)ab\rceil .
+\]
+\end{theorem}
+
+The threshold applies when \(b\) is fixed, as well as when both degrees
+grow. On \(K_{b,a}\) identical lists force the lower bound \(ab\), and
+distinct representatives from lists of size \(ab\) give equality.
+We call the vertices of \(A\) centers. A leaf of a star may have other
+neighbors in \(G\).
+
+\paragraph{Earlier bounds.}
+The general maximum-degree question goes back to Erd\H{o}s and
+Ne\v{s}et\v{r}il at the 1985 Prague seminar~\cite{fgst89}.
+In 1988 Erd\H{o}s~\cite[p.~81]{erdos} recorded their conjectured bound
+\(5\Delta^2/4\). Faudree, Gy\'arf\'as, Schelp and Tuza studied induced
+matchings and the bipartite \(\Delta^2\) bound~\cite{fgst89,fgst90}.
+For the asymmetric ordinary problem, Hao, Yang and Yu~\cite{hyy}
+obtained \(1.676ab\) for large \(ab\). Luo, Yu and Zhou~\cite[Theorems
+1.1 and 1.2]{lyz} proved the exact fractional bound \(ab\) and the
+ordinary bound \((1+o(1))ab\), uniformly in the smaller degree. In
+their construction an ordering of \(A\) assigns each leaf to its first
+neighbor. The resulting edges split into induced matchings by assigning
+slots at their owners.
+
+For lists, sparsity gives further savings. Mahdian~\cite{mahdian}
+obtained an \(O(\Delta^2/\log\Delta)\) ordinary bound for \(C_4\)-free
+graphs. Bi, Bradshaw, Dhawan and Xu~\cite{bbdx} proved a bound with
+leading constant one on this scale for graphs excluding a fixed
+\(K_{t,t}\), using a list-coloring theorem for conflict graphs.
+Lu and Feng~\cite[Theorem 4.2]{lf} proved \(\chls(G)=o(ab)\)
+when every rectangle with at most \(2b\) vertices on the left and
+\(2a\) on the right spans \(o(ab)\) edges uniformly. Dense rectangles,
+including the extremal biclique, are allowed in Theorem~\ref{thm:list}.
+
+For general graphs, Bruhn and Joos~\cite{bj}, Bonamy, Perrett and
+Postle~\cite{bpp}, and Hurley, de Joannis de Verclos and Kang~\cite{hjk}
+successively improved the quadratic ordinary bound.
+Wang~\cite{wang} obtained \(1.3332\Delta^2\) by random star forests.
+For prescribed lists Kang~\cite[Theorem D]{kang} obtained
+\(1.5924\Delta^2\) for simple graphs of large maximum degree. The
+sharp multigraph bound \(\Delta^2+\lfloor\Delta/2\rfloor^2\) of Lu,
+Qiao, Ying and Song~\cite{lqys} concerns sets of pairwise conflicting edges.
+
+\paragraph{What a single color must offer.}
+A color can serve several centers if every leaf offered at one is
+compatible with every choice at the others. Divide one unit of this
+color among the leaves at each center. If every edge gets total share
+at least one from the colors in its list, Hall's theorem gives a
+coloring. Concentration then depends on how much of an edge's demand
+a single color can supply.
+
+There are two obstacles to obtaining small shares. Independent sampling
+of centers loses a factor approaching \(e\) on \(K_{b,a}\), since two
+sampled twins leave neither with a private leaf. A slot in the ordered
+construction of Luo, Yu and Zhou gives at most one edge at any center,
+so its direct single-color contribution can be as large as one.
+Grouping all leaves with the same sampled neighborhood would give
+alternatives, but on a \(C_4\)-free graph every sampled pair at a center
+can come from a different leaf. We group only connected sets of
+sampled neighbors that are connected through pairs of high codegree.
+An exact probability weight compensates for the discarded neighbors.
+
+\begin{theorem}[Bounded-radius Hall-share sampler]\label{thm:share}
+For every \(0<u<1/10\) there are constants \(C=C(u)\) and
+\(R=R(u)\) with the following property. If \(K\ge1\) is an integer
+and \(a/K\ge C\), there is a random assignment
+\(z:E\to[0,1/K]\) satisfying
+\begin{equation}\label{eq:marginal}
+  \sum_{y\in N_G(x)}z_{xy}\le1\quad(x\in A),\qquad
+  \E z_{xy}\ge\frac{1-7u}{ab}\quad(xy\in E).
+\end{equation}
+Positive-share edges at distinct centers are nonconflicting. Each
+\(z_{xy}\) uses deterministic host data and independent vertex random
+tapes within distance \(R\) of \(\{x,y\}\). The law depends only on
+\(G,u,K\).
+\end{theorem}
+
+The radius is fixed before either degree, the cap or the order of the
+graph is chosen. We first explain the two extreme behaviors of
+independent sampling. Sections~\ref{sec:component} and~\ref{sec:packets}
+give the construction of Theorem~\ref{thm:share}. The passage to lists
+in \sect{sec:lists} uses only the four properties in its statement.
+
+\section{Private leaves under independent sampling}\label{sec:private}
+Sample each center independently with probability \(p\). A leaf is
+\emph{private} to \(x\) if \(x\) is its unique sampled neighbor.
+Let \(P_x\) be the set of private leaves of \(x\), and give each
+\(xy\) with \(y\in P_x\) share \(1/\max\{K,|P_x|\}\).
+Any two such edges at different centers are compatible. The
+worst normalized inverse marginal of a rule on a host is
+\((ab\min_{e\in E}\E z_e)^{-1}\).
+
+\begin{lemma}[Independent Bernoulli extremum]\label{lem:bernoulli}
+For \(1\le K\le a\) and \(0<p<1\), the largest normalized inverse
+marginal of the private-leaf rule over hosts of side degrees \(a,b\) is
+\(\bigl[bp(1-p)^{b-1}\bigr]^{-1}\). If \(b>1\), the best density is
+\(p=1/b\), and the resulting worst value tends to \(e\) as \(b\to\infty\).
+On a \(C_4\)-free \((a,b)\)-biregular graph the same density gives
+normalized inverse marginal \(1+o(1)\) as \(a\to\infty\), uniformly in
+\(b\) and \(1\le K\le a/(2e)\).
+\end{lemma}
+\begin{proof}
+An edge \(xy\) is private with probability \(p(1-p)^{d(y)-1}\) and
+then receives at least \(1/a\). On \(K_{b,a}\) exactly one sampled
+center is necessary for a positive share, and it gives every leaf
+\(1/a\). Maximizing \(p(1-p)^{b-1}\) gives \(1/b\) and the claimed
+limit. For \(b=1\) one may sample all centers.
+
+For the second assertion suppose \(b\ge2\) and condition on \(x\)
+being sampled. The sets \(N_G(y)\setminus\{x\}\), \(y\in N_G(x)\),
+are pairwise disjoint. Hence \(Z=|P_x|\) has law
+\(\operatorname{Bin}(a,q)\) with \(q=(1-p)^{b-1}\). Exchangeability
+of the leaves gives
+\[
+    \E z_{xy}=\frac{p}{a}\,\E\min\{1,Z/K\}.
+\]
+At \(p=1/b\) we have \(q\ge e^{-1}\), so
+\(\Prob(Z<K)\le\exp(-a/(8e))\) for the stated \(K\), by the binomial
+lower-tail bound. The case \(b=1\) is immediate.
+\end{proof}
+
+For irregular \(C_4\)-free hosts the same guarantee follows with a small
+modification. Retain a private leaf \(y\) independently with probability
+\((1-p)^{b-d(y)}\) before dividing the shares. Conditional on \(x\)
+being sampled, each neighbor now survives independently with the same
+probability \(q\). Adding \(a-d(x)\) fictitious independent trials
+can only decrease the share of a specified surviving leaf. The
+biregular calculation therefore gives the same lower bound for every
+edge. In a biclique the rival sets at different leaves coincide.
+The next construction accounts for precisely this shared randomness.
+
+\section{An exact law for a sampled component}\label{sec:component}
+Fix \(0<u<1/10\) for the rest of the construction. Put
+\[
+        t=\log(1/u),\qquad p=1-u^{1/b},\qquad M=1/u .
+\]
+Thus \(pb\le t\) and \((1-p)^{-b}=M\). Independently mark each
+vertex of \(A\) with probability \(p\), and let \(U\) be the marked
+set. At a leaf of degree \(b\), this choice makes the probability of
+seeing no mark exactly \(u\). It lets us use almost every leaf, provided
+we can decide which of several marked neighbors gets to use it.
+
+For a constant \(\gamma>0\) to be chosen below, form a graph \(H\)
+on \(A\). Join \(x\ne v\) if \(c_{xv}=|N_G(x)\cap N_G(v)|\ge\gamma a\).
+Counting length-two walks from a fixed center gives
+\begin{equation}\label{eq:codegree}
+ \sum_{v\ne x}c_{xv}
+    =\sum_{y\in N_G(x)}(d_G(y)-1)\le a(b-1),
+ \qquad \Delta(H)\le(b-1)/\gamma .
+\end{equation}
+For \(y\in B\) let \(T_y=N_G(y)\) and \(S_y=T_y\cap U\).
+Write \(N_H[S]\) for \(S\) together with all its neighbors in \(H\).
+Give \(y\) weight
+\begin{equation}\label{eq:weight}
+r_y=
+\begin{cases}
+(1-p)^{-|T_y\setminus N_H[S_y]|},&
+        S_y\ne\varnothing\text{ and }H[S_y]\text{ is connected},\\
+0,&\text{otherwise}.
+\end{cases}
+\end{equation}
+In particular \(0\le r_y\le M\).
+
+To see the role of the exponent, take a leaf with three candidate
+neighbors \(x,v,w\), among which \(xv\) is the only heavy pair.
+Given that \(x,v\) are marked, the component of \(x\) is already known.
+It is the entire sampled set exactly when \(w\) is unmarked. Keeping
+the leaf in that event with weight \(1/(1-p)\) recovers the full
+contribution of the component. In general its boundary determines which
+marks have already been exposed.
+
+\begin{lemma}[Exact conditional component identity]\label{lem:component}
+Fix \(xy\in E\). Given \(x\in U\), write \(C_x(y)\) for the vertex
+set of the component of \(x\) in \(H[S_y]\). Let \(\mathcal F_x\)
+specify that \(x\in U\) and specify all marks on \(N_H(x)\). For every
+real function \(f\) on the nonempty subsets of \(T_y\), conditional on
+each such specification,
+\begin{equation}\label{eq:identity}
+       \E\bigl[r_y f(S_y)\mid\mathcal F_x\bigr]
+        =\E\bigl[f(C_x(y))\mid\mathcal F_x\bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a possible value \(C\) of \(C_x(y)\). It contains \(x\) and induces
+a connected graph. The event \(C_x(y)=C\) occurs precisely when all vertices of \(C\)
+are marked and every vertex of
+\((N_H[C]\cap T_y)\setminus C\) is unmarked. These conditions isolate
+the connected set \(C\) from every other marked vertex of \(T_y\).
+The marks in \(T_y\setminus N_H[C]\) remain independent with their
+original law. Indeed \(N_H[x]\subseteq N_H[C]\), so the extra
+conditioning on \(\mathcal F_x\) fixes none of them.
+
+Conditional on this component and on \(\mathcal F_x\), the probability
+that \(S_y=C\) is \((1-p)^{|T_y\setminus N_H[C]|}\). On that event
+the weight in \eqref{eq:weight} is its reciprocal. On every other
+outcome the marked neighborhood is disconnected, of weight zero.
+The conditional contribution is therefore \(f(C)\). Averaging over
+the possible components proves \eqref{eq:identity}.
+\end{proof}
+
+There are two quantities to preserve. A center must carry a controlled
+total weight, and an individual edge must get a fair chance of being
+chosen among its competitors. The first asks for the test function
+\(f=1\), the second for \(f(C)=1/|C|\). By the latter choice and
+\(C_x(y)\subseteq S_y\), we have, writing \(d=d_G(y)\),
+\begin{equation}\label{eq:reciprocal}
+ \E\left[\frac{r_y}{|S_y|}\,\middle|\,x\in U\right]
+ \ge \E\frac{1}{1+\operatorname{Bin}(d-1,p)}
+ =\frac{1-(1-p)^d}{pd}
+ \ge\frac{1-u}{pb}.
+\end{equation}
+For the equality integrate \((1-p+ps)^{d-1}\) over \(0\le s\le1\).
+Coupling the binomials as \(d\) increases shows that the minimum occurs
+at \(d=b\). For an integer cutoff \(L\ge1\), apply
+Lemma~\ref{lem:component} also with
+\(f(C)=\ind_{\{|C|>L\}}/|C|\). Discarding leaves with \(|S_y|>L\)
+costs at most \(1/L\) in \eqref{eq:reciprocal}. This bound uses the
+component law a second time, avoiding a factor of \(M\).
+
+\begin{lemma}[Conditional load]\label{lem:load}
+For a marked center \(x\), let \(D_x=\sum_{y\in N_G(x)}r_y\), before
+any cutoff. Then \(\E[D_x\mid\mathcal F_x]=d_G(x)\le a\) and
+\begin{equation}\label{eq:variance}
+ \operatorname{Var}(D_x\mid\mathcal F_x)
+ \le p(1-p)M^2\!\sum_{v\notin N_H[x]}c_{xv}^2
+ \le tM^2\gamma a^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mean follows term by term from \eqref{eq:identity} with \(f=1\).
+Reveal the remaining marks in any fixed order, taking the successive
+conditional expectations of \(D_x\). Changing the mark at \(v\)
+can affect only leaves in \(N_G(x)\cap N_G(v)\). The two possible
+conditional expectations at this step differ by at most \(Mc_{xv}\),
+as one sees by coupling the unrevealed marks identically and using
+\(0\le r_y\le M\).
+The conditional second moment of the centered increment is at most
+\(p(1-p)M^2c_{xv}^2\). Summation of the orthogonal martingale increments
+gives the first bound. The second follows from \(c_{xv}<\gamma a\) for
+every remaining vertex, \eqref{eq:codegree}, and \(p(b-1)\le t\).
+\end{proof}
+
+\paragraph{Two local cutoffs.}
+Set \(s=u/(Mt)\), choose \(L=\lceil t/u\rceil\), and fix
+\(0<\gamma\le su^2/(2tM^2)\). Conditional on \(x\in U\), the expected
+number of vertices in the radius-\(L\) ball about \(x\) in \(H[U]\)
+is at most
+\[
+              V=\sum_{j=0}^{L}(t/\gamma)^j.
+\]
+Indeed, a simple path of length \(j\) from \(x\) survives with
+probability \(p^j\), and there are at most \(\Delta(H)^j\) such paths.
+Put \(J=\lceil2V/s\rceil\). Write \(\good\) for the set of marked
+centers \(x\) whose ball contains at most \(J\) vertices and whose
+load satisfies \(D_x\le(1+u)a\). Chebyshev's inequality and
+Lemma~\ref{lem:load} give an overload probability at most \(s/2\)
+under every specification \(\mathcal F_x\). Markov's inequality gives
+the same bound for an oversized ball conditional on \(x\in U\).
+Consequently
+\begin{equation}\label{eq:bad}
+               \Prob(x\notin\good\mid x\in U)\le s .
+\end{equation}
+
+Keep leaves of positive weight with \(|S_y|\le L\), calling \(S_y\)
+the \emph{signature} of a retained leaf. At \(x\in\good\) every
+incident retained signature lies in the radius-\(L\) ball in \(H[U]\)
+because it is connected, contains \(x\), and has at most \(L\) vertices.
+At most \(2^J\) such signatures can occur at \(x\). This count pays
+for rounding several weights into an integral number of slots. It
+depends only on \(u\), even when the underlying star has arbitrarily
+many leaves.
+
+\section{Packet sizes, slot choices and locality}\label{sec:packets}
+For each retained signature \(S\) put \(Y_S=\{y:y\text{ is retained
+and }S_y=S\}\). Use only nonempty groups. We want a center that wins
+\(S\) to offer \emph{all} leaves in \(Y_S\) as alternatives. If their
+total weight is large, this requires several chances to win a slot.
+A single unusually heavy leaf also needs several chances, because
+its share in one outcome is capped. Both requirements are met by
+introducing \(n_S\) tokens for \(S\), where
+\[
+       n_S=\max\left\{
+             \left\lceil K^{-1}\sum_{y\in Y_S}r_y\right\rceil,\,
+             \left\lceil\max_{y\in Y_S}r_y\right\rceil
+                         \right\}.
+\]
+Form an auxiliary bipartite graph with left part \(\good\) and right
+vertices given by the distinct tokens \((S,j)\), \(1\le j\le n_S\).
+The neighborhood of each token is \(S\cap\good\). The grouping by the
+original \(S\) is kept when some of its centers fail a cutoff. An
+isolated token can be ignored. Figure~\ref{fig:packets} illustrates the three graphs in the construction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.94cm,y=0.94cm,font=\small,
+  kept vertex/.style={circle,fill=sea,inner sep=2.4pt},
+  blank/.style={circle,draw=ink,fill=white,inner sep=2.3pt},
+  token/.style={rectangle,draw=ink,fill=ink!13,inner sep=2.6pt},
+  incidence line/.style={draw=ink!80,line width=.7pt},
+  dep/.style={-{Stealth[length=4pt]},draw=sea,line width=.9pt}]
+ \node at (1.65,2.85) {\textbf{Heavy pairs}};
+ \node at (6.26,2.85) {\textbf{Tokens of \(S\)}};
+ \node at (10.88,2.85) {\textbf{Earlier centers}};
+ \node[kept vertex,label=left:\(x\)] (x) at (.32,1.36) {};
+ \node[kept vertex,label=above:\(v\)] (v) at (1.36,1.85) {};
+ \node[kept vertex,label=right:\(w\)] (w) at (2.43,1.36) {};
+ \node[blank,label=left:\(d\)] (d) at (1.38,.63) {};
+ \node[blank,label=below:\(t'\)] (out) at (3.22,.78) {};
+ \draw[incidence line] (x)--(v)--(w) (v)--(d);
+ \node at (1.67,-.02) {\(S=\{x,v,w\}\)};
+ \node[kept vertex,label=left:\(x\)] (p) at (5.38,2.10) {};
+ \node[blank,label=left:\(v\)] at (5.38,1.40) {};
+ \node[kept vertex,label=left:\(w\)] (q) at (5.38,.70) {};
+ \node[token,label={right:\((S,1)\)}] (t1) at (7.02,1.88) {};
+ \node[token,label={right:\((S,2)\)}] (t2) at (7.02,.92) {};
+ \draw[incidence line] (p)--(t1) (p)--(t2) (q)--(t1) (q)--(t2);
+ \node at (6.22,-.02) {\(S\cap\good=\{x,w\}\)};
+ \node[kept vertex,label=above:\(v_0\),label=below:{\scriptsize .81}] (v0) at (9.43,1.40) {};
+ \node[kept vertex,label=above:\(v_1\),label=below:{\scriptsize .43}] (v1) at (10.92,1.40) {};
+ \node[kept vertex,label=above:\(v_2\),label=below:{\scriptsize .16}] (v2) at (12.40,1.40) {};
+ \draw[dep] (v0)--(v1); \draw[dep] (v1)--(v2);
+ \node at (10.94,-.02) {\(\pi(v_0)>\pi(v_1)>\pi(v_2)\)};
+\end{tikzpicture}
+\caption{At the left, \(d\) is an unmarked boundary vertex of the
+component and \(t'\) lies outside its closed neighborhood. Its mark
+is still free when the component is exposed. In the middle, \(v\)
+has failed a cutoff. Both tokens go to the earlier of \(x,w\) and
+take different slots there. At the right, each arrow points to an
+earlier center sharing a token. Such paths determine the local
+information needed for an injection.}\label{fig:packets}
+\end{figure}
+
+For each group,
+\(n_S\le K^{-1}\sum_{Y_S}r_y+M+1\). Summing at a good center bounds
+its token degree by
+\[
+          (1+u)a/K+(M+1)2^J \ \le\ (1+2u)a/K .
+\]
+For the second inequality choose
+\(C(u)\ge\max\{(M+1)2^J/u,1/u\}\). We may therefore work with
+\[
+       d_0=\lceil(1+2u)a/K\rceil
+       \qquad\text{and}\qquad Kd_0\le(1+3u)a .
+\]
+Deleting a competitor of \(x\) removes a neighbor of a token. It
+does not increase the number of tokens charged to \(x\).
+
+\begin{lemma}[Ordered slot injection]\label{lem:slot}
+In a finite bipartite graph of left degree at most \(d_0\), fix an
+order of the left vertices. Give each nonisolated right vertex to its
+earliest neighbor. There is a random assignment of its owned vertices
+to distinct slots in \([d_0]=\{1,\ldots,d_0\}\) at each owner, such
+that the owner--vertex edges in each slot form an induced matching.
+Conditional on the graph and order, each owned vertex is assigned to
+any specified slot with probability \(1/d_0\).
+\end{lemma}
+\begin{proof}
+Process the owners in order. At \(x\) forbid every slot already used by
+a token adjacent to \(x\). Each forbidden slot has a distinct witness
+among the adjacent tokens owned earlier. The number of forbidden slots
+plus the number of tokens owned by \(x\) is at most \(d_0\). Inject
+its tokens, in fixed order, into the first available positions of an
+independent uniform permutation of \([d_0]\).
+
+Suppose \(x\) precedes \(x'\) and both use a particular slot. The token
+of \(x'\) has no earlier neighbor and hence is not adjacent to \(x\).
+If the token of \(x\) touched \(x'\), the slot would have been forbidden
+at \(x'\). The two tokens and their owner edges thus induce a matching.
+Finally, applying any common relabeling of the slots to every
+permutation applies the same relabeling to the whole output. The joint
+law is invariant, proving the marginal assertion.
+\end{proof}
+
+\paragraph{Stopping a priority dependence.}
+Assign each good center an independent uniform priority in \([0,1]\),
+independent of all marks. Use priority order in Lemma~\ref{lem:slot},
+with fresh independent permutations. All the tokens of a group have
+the same neighbors and hence the same owner. Between good centers form
+an \emph{interaction graph} \(I\), joining two vertices when they
+share a token. If \(x\) and \(v\) interact, both belong to a retained
+signature through \(x\). All neighbors of \(x\) in \(I\) therefore lie
+in its radius-\(L\) ball in \(H[U]\), so \(\Delta(I)\le J\).
+
+Choose a positive integer \(h=h(u)\) with \(J^h/(h+1)!\le s\).
+Define the injections on the full auxiliary graph. \emph{Suppress} the
+output at \(x\) if a path of length \(h\) in \(I\) starting at \(x\)
+has strictly decreasing priorities. All tokens, including those at
+suppressed centers, participate in the original injections.
+
+\begin{lemma}[Localization]\label{lem:local}
+Given the marks and a good center \(x\), the probability that \(x\) is
+suppressed is at most \(s\). The suppression decision and the slot
+assignment at an unsuppressed \(x\) can be read from the vertex tapes
+within distance \(R=2h+2L+12\) of \(x\) in \(G\).
+\end{lemma}
+\begin{proof}
+Conditional on \(U\), \(I\) is fixed. From \(x\) there are at most
+\(J^h\) simple paths of length \(h\), and on each precisely one of the
+\((h+1)!\) relative priority orders decreases. With probability one
+all priorities are distinct. Deterministic vertex labels may break ties.
+
+To recover an unsuppressed injection at \(x\), follow edges of \(I\)
+from each visited center to all of its earlier neighbors. Every visited
+center is reached by a descending path of length at most \(h-1\).
+The set so obtained is closed under earlier neighbors. Its earliest
+vertex has no forbidden slots from outside, and induction in increasing
+priority order reconstructs every forbidden slot and every injection
+inside it. Determining who owns all its tokens requires only the
+priorities at the neighbors of the visited vertices. The path test
+itself inspects at most \(h\) interaction steps. Suppression only
+removes output. It never recomputes a later injection with a different
+set of forbidden slots.
+
+Here are explicit host distances for this exploration. One step of \(I\)
+crosses a common leaf in \(G\) and costs two host edges. At a candidate
+center \(v\), all groups through \(v\), including their multiplicities,
+can be found by inspecting its incident leaves and the marks on their
+neighbors, within distance two. Every candidate co-owner is among those
+neighbors. Its load also uses marks within distance two of itself, and
+its good-vertex ball uses marks within distance \(2L\), since a step
+of \(H\) crosses a common leaf. Heavy adjacencies and the token order
+are deterministic host data. Thus even allowing one extra interaction
+layer for ownership and two more host steps to read a candidate flag,
+all needed tapes lie within \(2(h+1)+2+2L+2\le R\). The same bound
+covers a center rejected by the initial good-vertex test.
+\end{proof}
+
+\paragraph{The marginal of an individual edge.}
+Use the fixed slot \(1\). If an unsuppressed good center \(x\) uses it
+for a token of \(S\), set
+\[
+              z_{xy}=\frac{r_y}{K n_S}\qquad(y\in Y_S).
+\]
+Set every other share to zero. Since \(n_S\ge\max_{Y_S}r_y\), each
+share is at most \(1/K\). Since \(Kn_S\ge\sum_{Y_S}r_y\), the total
+at \(x\) is at most one. For separation, suppose another positive
+center \(x'\) is adjacent in \(G\) to some \(y\in Y_S\). It was
+sampled and is good, so \(x'\in S\cap\good\) is adjacent to the first
+token. This contradicts the induced matching in slot \(1\).
+A shared leaf gives the same contradiction, and the bipartition excludes
+any other way for edges at distinct centers to conflict.
+
+Fix \(xy\), condition on \(U\), and suppose \(x\) is good and \(y\)
+is retained. The chance that \(x\) owns the group is
+\(1/|S_y\cap\good|\ge1/|S_y|\). Requiring \(x\) to pass the path
+test subtracts at most \(s\) from this probability, even when winning
+and passing are dependent. Conditional on all priorities, if \(x\)
+owns the group, the probability that one of its \(n_{S_y}\) tokens
+uses slot \(1\) is \(n_{S_y}/d_0\), since the events are disjoint and
+each has probability \(1/d_0\) by Lemma~\ref{lem:slot}. Multiplying
+by \(r_y/(K n_{S_y})\) cancels the packet size exactly. This explains
+why even a group with one heavy leaf receives its correct marginal.
+
+Now condition only on \(x\in U\). In the reciprocal expectation of
+\eqref{eq:reciprocal}, the size cutoff costs at most \(1/L\). Losing
+the focal center costs at most \(M s\), by \eqref{eq:bad} and
+\(r_y/|S_y|\le M\). The path test costs at most a further \(M s\),
+by the preceding conditional estimate. Other failed centers were
+already removed from the denominator of the winning probability.
+Multiplying back by \(\Prob(x\in U)=p\) gives
+\[
+ \begin{aligned}
+ \E z_{xy}
+ &\ge \frac{p}{K d_0}
+       \left(\frac{1-u}{pb}-\frac1L-2Ms\right)\\
+ &\ge \frac{1-4u}{(1+3u)ab}
+ \ \ge\ \frac{1-7u}{ab}.
+ \end{aligned}
+\]
+Here \(pb/L\le u\) and \(pbMs\le u\). A vertex tape supplies its own
+mark, priority and permutation independently. Slot \(1\) is fixed
+in advance, so it uses no shared random choice. Lemma~\ref{lem:local}
+now completes the proof of Theorem~\ref{thm:share}.
+
+\section{From one color to arbitrary lists}\label{sec:lists}
+Fix \(0<\varepsilon\le1\). A bound for \(\varepsilon=1\) also suffices
+for larger \(\varepsilon\). Choose \(0<u<1/10\) so that
+\(7u\le\varepsilon/(2(1+\varepsilon))\), and put
+\(K=\lfloor\sqrt a\rfloor\). For large enough \(a\) we have
+\(a/K\ge C(u)\). Truncate each prescribed list to
+\(q=\lceil(1+\varepsilon)ab\rceil\) names. Write \(L(e)\) for the
+resulting list, and independently sample a copy of
+Theorem~\ref{thm:share} for each name in their finite union.
+
+For a name \(c\), set \(z_e^c\) to its sampled share if \(c\in L(e)\),
+and to zero otherwise. This restriction takes place after sampling the
+whole host. In particular, an edge lacking \(c\) can still witness a
+conflict between two edges eligible for \(c\). Restriction preserves
+both capacity bounds and the separation between centers.
+
+\paragraph{Simultaneous coverage.}
+Set \(Y_e=\sum_{c\in L(e)}z_e^c\). Its mean \(\mu_e\) is at least
+\((1+\varepsilon)(1-7u)\ge1+\varepsilon/2\). The \(K z_e^c\) for fixed
+\(e\) are independent variables in \([0,1]\). The multiplicative
+lower-tail estimate yields
+\[
+ \Prob(Y_e<1)\le
+ \exp\!\left(-\frac{K(\mu_e-1)^2}{2\mu_e}\right)
+ \le \exp(-K\varepsilon^2/12).
+\]
+For completeness, for a sum \(X\) of independent \([0,1]\) variables
+of total mean \(m\), the chord bound for \(e^{-\lambda x}\) gives
+\(\E e^{-\lambda X}\le\exp((e^{-\lambda}-1)m)\).
+Markov's inequality with \(e^{-\lambda}=1-\delta\) and
+\(\delta+(1-\delta)\log(1-\delta)\ge\delta^2/2\) gives the stated
+bound at \(\delta=1-1/\mu_e\). The function
+\((\mu-1)^2/\mu\) is increasing for \(\mu\ge1\), and
+\(8+4\varepsilon\le12\).
+
+The bad event \(Y_e<1\) is determined by the tapes for its names within
+distance \(R\) of its endpoints. If another edge event has an intersecting
+tape neighborhood, one of its endpoints is at distance at most \(2R\)
+from an endpoint of \(e\). From a fixed vertex there are at most
+\((a+1)^{2R}\) vertices at distance at most \(2R\), by allowing a walk
+to stay put at each step. Counting all incident edges at both endpoint
+balls bounds the number of dependent events by
+\[
+          2a(a+1)^{2R}\ \le\ D:=2(a+1)^{2R+3}.
+\]
+Disjoint vertex neighborhoods use disjoint collections of tapes, even
+for identical lists. Each bad event is therefore independent of the
+entire family outside its dependency neighborhood.
+
+The symmetric Lov\'asz local lemma~\cite{el} now applies, since
+\(e(D+1)\exp(-K\varepsilon^2/12)\le1\) for all sufficiently large \(a\).
+Here \(R\) is fixed by \(\varepsilon\) and \(K/\log a\to\infty\).
+To recall the argument, put \(\theta=1/(D+1)\). Each bad event has
+probability at most \(\theta(1-\theta)^D\). Induct on the size of
+a set of other events conditioned to be absent. Split this set into
+neighbors and nonneighbors of the event in question. Conditional on
+absence of the nonneighbors its probability is unchanged. If there
+are \(j>0\) conditioned neighbors, the probability of their joint
+absence given absence of the nonneighbors is at least
+\((1-\theta)^j\), by exposing them successively and using the induction
+hypothesis. Dividing by this probability bounds the conditional chance
+of the bad event by \(\theta\). For \(j=0\) independence gives the
+bound directly. The same induction gives positivity of each conditioning
+event. Hence all bad events are simultaneously absent with positive
+probability, irrespective of \(|E|\).
+
+\paragraph{Integral representatives.}
+Fix such an outcome. At \(x\in A\), give each incident edge \(e\) the
+names for which \(z_e^c>0\). For any subset \(F\) of this star,
+\[
+ |F|\le \sum_{e\in F}Y_e
+   =\sum_c\sum_{e\in F} z_e^c
+   \le \left|\bigcup_{e\in F}\{c:z_e^c>0\}\right|.
+\]
+Indeed, each name has total share at most one at \(x\). Hall's
+theorem~\cite{hall} gives distinct representatives for all edges of the
+star. Equivalently, in the incidence graph of edges and eligible names,
+if a maximum matching left an edge unmatched, the alternating search
+from it would reach a distinct matched mate for every reached name.
+The starting edge is an additional reached edge, so this set of edges
+would have fewer neighboring names than members. This contradicts the displayed inequality.
+
+Choose such representatives at each center. The choices lie in the
+prescribed lists, and same-name edges at different centers are compatible
+by Theorem~\ref{thm:share}. This proves Theorem~\ref{thm:list}. With
+\(K=\lfloor\sqrt a\rfloor\), the condition \(a/K\to\infty\) permits
+small shares, and \(K/\log a\to\infty\)
+makes the lower-tail probability small enough for simultaneous coverage.
+
+\Needspace{7\baselineskip}
+\section{The cost of a finite share cap}\label{sec:finite}
+Let \(\varnothing\ne E'\subseteq E\) be a support in a fixed host.
+Call \(z\) \emph{admissible} if it is supported on \(E'\), takes values
+in \([0,1/K]\), has sum at most one at each center, and its positive
+edges at distinct centers are nonconflicting in \(G\). Define
+\[
+ \rho_K(G,E')=
+  \left(ab\max_{\mathcal D}\min_{e\in E'}\E_{\mathcal D} z_e\right)^{-1},
+\]
+where \(\mathcal D\) ranges over distributions on admissible shares.
+Write \(\rho_K(G,G)\) for full support. Thus a cost at most one means
+that all supported edges can receive marginal at least \(1/(ab)\).
+The normalization always uses the host degrees. Restricting the support
+at fixed host can only decrease the cost. Increasing \(K\) can only
+increase it.
+
+\begin{corollary}\label{cor:minimax}
+For every integer sequence \(K=K(a)\ge1\) with \(K/a\to0\),
+\[
+ \lim_{a\to\infty}
+ \sup_{\substack{G:\,\Delta_A=a\ge\Delta_B\ge1\\
+                 \varnothing\ne E'\subseteq E(G)}}\rho_K(G,E')=1 .
+\]
+\end{corollary}
+\begin{proof}
+For fixed \(u\), Theorem~\ref{thm:share} bounds the supremum by
+\(1/(1-7u)\) once \(a/K\ge C(u)\). Let \(u\) decrease to zero.
+For the reverse inequality take \(K_{b,a}\) with full support. All
+positive shares must lie at one center and have total at most one.
+Choosing one of the \(b\) centers uniformly and putting \(1/a\) on
+every incident edge attains \(1/(ab)\) for \(K\le a\).
+\end{proof}
+
+\paragraph{A necessary clique inequality.}
+Let \(Q\subseteq E'\) be a nonempty strong clique, a set of pairwise
+conflicting edges, with center set \(A_Q\) and largest star of size
+\(d_Q\). A realization puts positive mass on \(Q\) at only one center.
+Consequently the product marginal requires
+\[
+                   \frac{|Q|}{ab}\le\min\{1,d_Q/K\}.
+\]
+Both parts of this test hold for every \(Q\) when \(K\le a/2\).
+Indeed, choose one \(xy_x\in Q\) at each \(x\in A_Q\). Draw \(x'\to x\)
+if \(x'\ne x\) and \(x'y_x\in E\). Every pair has an arc and each
+indegree is at most \(b-1\), even if two representatives have the same
+leaf. Thus \(\binom{|A_Q|}{2}\le |A_Q|(b-1)\),
+so \(|A_Q|\le2b-1\) and \(|Q|\le(2b-1)d_Q\le ab\,d_Q/K\).
+For the other part, \(|Q|\le ab\) follows from the following elementary
+form of the fractional product bound~\cite{lyz}.
+
+Apply Lemma~\ref{lem:slot} directly to \(G\), with uniform center order
+and \(a\) slots. The probability that \(x\) owns \(y\) and assigns it
+slot \(1\) is \(1/(a\,d_G(y))\ge1/(ab)\). Each slot is an induced
+matching, so it meets \(Q\) in at most one edge. This also proves
+\(\rho_1(G,E')\le1\) on every host. The example below satisfies all
+the displayed clique inequalities and has cost greater than one.
+
+\begin{proposition}[Crown formula]\label{prop:crown}
+Let \(G=(K_{r,r}-M_0)[I_m]\), where \(M_0\) is a perfect matching,
+\(r\ge3\), and every vertex is replaced by \(m\ge1\) independent
+twins. For \(a=b=(r-1)m\) and \(1\le K\le a\),
+\begin{equation}\label{eq:crown}
+     \rho_K(G,G)=\frac{r/(r-1)}{\max\{1,\,2\min(1,m/K)\}} .
+\end{equation}
+The five-by-five crown has cost \(5/4\) at \(K=2\). There are
+arbitrarily large crowns with \(\log a=o(K)\), \(K=o(a)\), and cost
+\(1+K/(2a)>1\).
+\end{proposition}
+\begin{proof}
+Index the twin classes \(A_i,B_i\) by \(i\in[r]\). A center in \(A_i\)
+sees all leaves except \(B_i\). Two active centers in the same class
+have no private leaves. If exactly two are active in different classes
+\(A_i,A_j\), their private leaves are \(B_j,B_i\), respectively.
+Three centers in different classes leave none private. One active
+center can supply total mass one, and two can supply
+\(2\min(1,m/K)\). Both maxima are attained by distributing the
+available mass over the appropriate leaves.
+
+The automorphisms permute the indices simultaneously and permute the
+twins in each class. They act transitively on edges. Averaging a
+maximum-mass assignment over this action makes every marginal the
+total mass divided by \(|E|\). The minimum marginal of any distribution
+is at most that average. Since \(|E|/(ab)=r/(r-1)\), this proves
+\eqref{eq:crown}. Finally, take \(m=r\) and \(K=2r\). Then
+\(a=r(r-1)\) and \(\rho_K=r/(r-1)=1+K/(2a)\), as illustrated in
+Figure~\ref{fig:crown}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \node at (1.65,3.34) {\textbf{Five-by-five crown}};
+ \node at (8.83,3.34) {\textbf{Crowns with \(m=r,\ K=2r\)}};
+ \begin{scope}[xshift=12pt,yshift=4pt]
+ \foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\jrow}{\i+1}
+  \node[font=\scriptsize] at (-.30,{2.25-.50*\i}) {\(\jrow\)};
+  \node[font=\scriptsize] at ({.25+.50*\i},2.74) {\(\jrow\)};
+  \foreach \j in {0,...,4}{
+    \ifnum\i=\j
+     \draw[gray!45] ({.50*\j},{2-.50*\i}) rectangle ++(.50,.50);
+    \else
+     \filldraw[fill=ink!19,draw=white] ({.50*\j},{2-.50*\i}) rectangle ++(.50,.50);
+    \fi
+  }}
+ \foreach \i/\j in {0/1,1/0}{
+  \filldraw[fill=sea,draw=white] ({.50*\j},{2-.50*\i}) rectangle ++(.50,.50);}
+ \end{scope}
+ \node at (1.65,-.36) {\(\rho_2=5/4\)};
+ \begin{scope}[shift={(5.96,.26)},x=9.2cm,y=7.6cm]
+  \draw[gray!50,dashed] (0,.25)--(.50,.25);
+  \draw[gray!50,dashed] (.50,0)--(.50,.25);
+  \draw[ink,-{Stealth[length=4pt]}] (0,0)--(.57,0);
+  \draw[ink,-{Stealth[length=4pt]}] (0,0)--(0,.31);
+  \draw[sea,densely dotted,line width=1pt] (0,0)--(.50,.25);
+  \foreach \r in {5,6,8,11,15,21,35}{
+   \fill[sea] ({2/(\r-1)},{1/(\r-1)}) circle[radius=2.1pt];}
+  \draw[sea,fill=white,line width=.9pt] (0,0) circle[radius=2.2pt];
+  \node[left] at (0,0) {\(1\)};
+  \node[left] at (0,.25) {\(5/4\)};
+  \node[below] at (.50,0) {\(1/2\)};
+  \node[below] at (.25,0) {\(1/4\)};
+  \draw[ink] (.25,-.006)--(.25,.006) (.50,-.006)--(.50,.006);
+  \node[above right] at (0,.27) {\(\rho_K\)};
+  \node[above] at (.562,.012) {\(K/a\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Each shaded square at the left is an edge \(i\to j\). The
+dark pair shows the two private edges available when centers 1 and 2
+both act. At the right the dots are exact values for a sequence of
+blown-up crowns. Their excess over one equals \(K/(2a)\). The open
+circle is the limit as \(r\to\infty\).}\label{fig:crown}
+\end{figure}
+
+\paragraph{An exact finite optimization.}
+To determine minimality, we give the finite problem explicitly. For a
+set \(W\subseteq A\) of candidate centers let
+\[
+ P_x(W)=\{y:xy\in E',\ N_G(y)\cap W=\{x\}\}\quad (x\in W).
+\]
+Any collection of private leaves from these stars has the required
+separation. Conversely the set of centers of the positive edges in an
+admissible assignment makes every positive leaf private. With shares in
+units of \(1/K\), the polytope at a single star is
+\(\{v\in[0,1]^{P_x(W)}:\sum_y v_y\le K\}\). Its extreme points are
+integral. Two fractional coordinates can be shifted in opposite
+directions, and a sole fractional coordinate can be perturbed because the
+cap \(K\) is integral. Thus the possible expected assignments are the
+convex hull of the finite set of integral choices, scaled by \(1/K\).
+This also proves attainment in the definition of \(\rho_K\).
+
+Let \(\mathcal P\) be the collection of \(0,1\) columns obtained by
+choosing up to \(K\) such leaves at each \(x\in W\), over all \(W\).
+For the all-ones demand vector \(\mathbf 1\) on \(E'\), put
+\[
+ \begin{aligned}
+ \tau&=\min\left\{\sum_{P\in\mathcal P}\lambda_P:
+    \lambda\ge0,\ \sum_P\lambda_P P\ge\mathbf1\right\},\\
+ \rho_K(G,E')&=K\tau/(ab).
+ \end{aligned}
+\]
+Normalizing a cover of mass \(\tau\) gives marginals at least
+\(1/(K\tau)\). A distribution with minimum marginal \(q>0\) gives a
+cover of mass \(1/(Kq)\) by rescaling. For a nonnegative price vector
+\(w\) on \(E'\), its maximum price on the columns is computed by
+enumerating \(W\), then adding the largest \(K\) prices at each private
+star, or all its prices if it has fewer than \(K\) leaves. In
+particular, a primal cover and a price vector satisfying
+\[
+            \max_{P\in\mathcal P}w\cdot P\le1,\qquad
+            \sum_{e\in E'}w_e=\sum_{P\in\mathcal P}\lambda_P
+\]
+certify the exact optimum by weak duality alone.
+
+\begin{proposition}[Minimality of the crown]\label{prop:min}
+In the range \(1\le K\le\lfloor a/2\rfloor\), every host of order at
+most nine and every nonempty support has cost at most one. At order
+ten the five-by-five crown is the unique host up to side-preserving
+isomorphism admitting a support of cost greater than one. On this host
+at \(K=2\) the least possible size of such a support is \(16\), and a
+support of this size has cost \(17/16\).
+\end{proposition}
+\begin{proof}
+First we reduce the host classification to the finite calculation
+specified below. Full support suffices, and for fixed host the largest
+allowed \(K\) dominates the others. The case \(K=1\) follows from
+Lemma~\ref{lem:slot} as above. If \(|A|\le b\), select one center
+uniformly and place \(1/a\) on each incident edge. Each marginal is
+at least \(1/(ab)\). Isolated vertices can be deleted. In the remaining
+cases \(|A|>b\), \(a\ge4\) and \(|B|\ge4\).
+
+At fixed \(a,b\) add edges as long as both degree caps permit. A sampler
+on the resulting host can be restricted to the original edges, because
+deleting witnesses only removes conflicts. For precision, here is the
+enumeration of all maximal hosts after the reductions. For shore sizes
+\(\ell,n-\ell\), take every multiset of \(n-\ell\) nonempty proper
+subsets of \([\ell]\) as right neighborhoods. Compute the row and
+column maxima \(a,b\) and discard isolated centers and cases outside
+the preceding range \(a\ge b,\ a\ge4\). If \(D\) is the set of rows of
+degree below \(a\), maximality is exactly the requirement
+\[
+            D\subseteq T \quad
+            \text{for every neighborhood } T \text{ of size below } b.
+\]
+An omitted incidence violating this test could be added. Identify two
+remaining multisets precisely when a permutation of the rows sends
+one to the other. Price the full support of each representative at
+\(K=\lfloor a/2\rfloor\) by the private-star calculation above.
+The exact counts are as follows.
+\[
+\begin{array}{c@{\qquad}rrrrr}
+ \toprule
+ \text{Host order }n & \le6 & 7 & 8 & 9 & 10\\
+ \midrule
+ \text{Maximal representatives} & 0&3&11&41&122\\
+ \text{Cost greater than one} & 0&0&0&0&1\\
+ \bottomrule
+\end{array}
+\]
+This finite step is computational. For each representative the
+accompanying verifier checks coverage at every edge, nonnegativity of
+all masses and prices, the maximum column price over every center set,
+and equality of the objectives, in rational arithmetic. The sole exceptional
+multiset consists of the five complements of singletons on five rows.
+Deleting one host edge of the crown gives cost exactly one by the same
+calculation. All edge deletions are equivalent under automorphisms.
+Thus every proper subhost with the same caps is covered, completing
+the order classification.
+
+For the support assertion write an edge of the crown as an arc
+\(i\to j\), \(i\ne j\). A column at \(K=2\) contains at most two arcs.
+A pair is feasible exactly when its arcs have the same tail or are
+reciprocal. The ten reciprocal pairs already give an ordinary strong
+coloring of the whole crown with ten colors. At tail \(0\) keep only \(0\to1\). At the other four
+tails keep everything except \(1\to0\), using indices \(0,\ldots,4\).
+The resulting 16-arc support isolates \(0\to1\) from every possible
+partner. Price it at one and every other arc at \(1/2\) in the
+integral-column dual. Each column costs at most one and the total
+price is \(17/2\), so \(\rho_2\ge 2(17/2)/16=17/16\).
+
+For the matching upper bound, a row of size \(d\ge2\) can cover unit
+demands with all its pairs weighted \(1/(d-1)\), at cost \(d/2\).
+A singleton costs one. If \(l\) rows are singletons, then
+\(2\tau\le |E'|+l\), giving equality for the support just constructed.
+When \(|E'|\le15\) and \(l\le1\), this upper bound is at most 16.
+For \(l\ge2\) it is at most \(4(5-l)+2l\le16\). Hence every smaller
+support has normalized cost at most one.
+\end{proof}
+
+\section{Finite verification and further questions}\label{sec:end}
+The proof of Theorems~\ref{thm:list} and~\ref{thm:share} is analytic.
+The only result that uses enumeration is the host classification in
+Proposition~\ref{prop:min}. We describe three further finite checks
+to specify what the accompanying calculation verifies.
+
+For \(p=1/3\), the verifier enumerates each labeled graph on at most
+five candidate neighbors of one leaf. It compares the two sides of
+\eqref{eq:identity} on the indicators of individual component values,
+for each focal center and each feasible revelation of its heavy
+neighbors. These are 47,763 rational identities. It also checks them for variable
+\(p\) by comparing coefficients of \(p^j(1-p)^{n-j}\) on an \(n\)-vertex
+neighborhood, after inserting \(p+(1-p)=1\) to equalize degrees.
+On five small hosts
+it also enumerates all center samples and all good-center priority
+orders, 459 orders in total. For each order it uses one fixed-seed
+choice of the slot permutations, checks both capacities and ambient
+conflicts in every slot, and compares the average over slot labels to
+the conditional marginal formula. All 1,119 unsuppressed local
+injections reproduce their full-graph assignments. The enumeration
+also checks the means and variance bounds of Lemma~\ref{lem:load}.
+
+For a calculation with unequal packet sizes, split six centers into
+two triples. Give each triple \(65{,}536\) common leaves and add one
+leaf for each crossing pair and each crossing triple of centers. Use
+\(p=3/4\), heavy threshold \(a/8\), and \(K=128\). With all connected
+signatures kept and with no load or path deletions, the maximum token
+degree over the 64 samples is \(536\). Exact averaging over ownership
+and slots gives
+\[
+      a=65{,}548,\qquad b=3,\qquad
+      \min_{e\in E}ab\,\E z_e=\frac{1{,}032{,}381}{1{,}097{,}728}.
+\]
+The large multiplicities can be counted symbolically. A separate
+17-edge example restricts 400 packet samples to predetermined lists
+of 320 names per edge and checks a resulting integral strong coloring.
+Three further Hall matchings cover 24, 21 and 20 edges, respectively.
+
+As a check on the finite optimization, consider the point--line flags
+of \(\mathrm{PG}(2,q)\) at \(K=2\). A private line meets the selected
+point set in one point. For two positive centers choose a private
+line at each. The two centers and the intersection of their lines are
+a projective triangle, so a change of basis sends this pair of flags
+to a fixed pair. Only the \(q(q-1)\) points outside the union of the
+two lines remain optional. Enumerating their subsets gives maximum
+column sizes \(6,8,14,18\) for \(q=2,3,4,5\), respectively. Transitivity
+on flags then gives costs \(7/9,13/16,3/5,31/54\). The verifier also
+checks the unrestricted enumeration for \(q=2,3\).
+
+\paragraph{Open questions.}
+Theorem~\ref{thm:list} settles the asymptotic list form of the
+Brualdi--Quinn Massey problem. The exact finite product bound for
+ordinary coloring remains open. For lists, even an effective error of
+the order obtained in the ordinary setting by Luo, Yu and Zhou would
+be of interest. Our choice of cutoffs gives very large degree thresholds.
+For \(0<\alpha<1\), what is the limsup of the worst share cost when
+\(K=\lfloor\alpha a\rfloor\)?
+In correspondence coloring, incidences of a color at different edges
+can be identified by different matchings. In adaptive online painting
+the future color offers have yet to be revealed when a choice is made. The argument
+here uses fixed color names and prescribed lists. Extending it to either
+setting, or obtaining an improvement on Kang's general-graph list bound
+outside the bipartite class, requires additional ideas.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the
+asymptotic list Brualdi--Quinn strong edge-coloring problem, directed
+the proof strategy, and take responsibility for the content of the
+paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}\small
+\bibitem{bbdx} R. Bi, P. Bradshaw, A. Dhawan and J. Xu,
+The strong chromatic index of \(K_{t,t}\)-free graphs.
+\arx{2603.15207} (2026).
+
+\bibitem{bpp} M. Bonamy, T. Perrett and L. Postle,
+Colouring graphs with sparse neighbourhoods: bounds and applications.
+\href{https://doi.org/10.1016/j.jctb.2022.01.009}{\emph{J. Combin. Theory Ser. B}
+\textbf{155} (2022), 278--317}.
+
+\bibitem{bqm} R. A. Brualdi and J. J. Quinn Massey,
+Incidence and strong edge colorings of graphs.
+\href{https://doi.org/10.1016/0012-365X(93)90286-3}{\emph{Discrete Math.}
+\textbf{122} (1993), nos.~1--3, 51--58}.
+
+\bibitem{bj} H. Bruhn and F. Joos, A stronger bound for the strong
+chromatic index.
+\href{https://doi.org/10.1017/S0963548317000244}{\emph{Combin. Probab.
+Comput.} \textbf{27} (2018), no.~1, 21--43}.
+
+\bibitem{erdos} P. Erd\H{o}s, Problems and results in combinatorial
+analysis and graph theory.
+\href{https://doi.org/10.1016/0012-365X(88)90196-3}{\emph{Discrete
+Math.} \textbf{72} (1988), nos.~1--3, 81--92}.
+
+\bibitem{el} P. Erd\H{o}s and L. Lov\'asz,
+Problems and results on \(3\)-chromatic hypergraphs and some related
+questions. In \emph{Infinite and Finite Sets}, Vol.~II, Colloq. Math.
+Soc. J\'anos Bolyai \textbf{10}, North-Holland, Amsterdam, 1975,
+609--627.
+
+\bibitem{fgst89} R. J. Faudree, A. Gy\'arf\'as, R. H. Schelp and
+Zs. Tuza, Induced matchings in bipartite graphs.
+\href{https://doi.org/10.1016/0012-365X(89)90163-5}{\emph{Discrete
+Math.} \textbf{78} (1989), nos.~1--2, 83--87}.
+
+\bibitem{fgst90} R. J. Faudree, R. H. Schelp, A. Gy\'arf\'as and
+Zs. Tuza, The strong chromatic index of graphs.
+\href{https://users.renyi.hu/~gyarfas/Cikkek/52_FaudreeSchelpGyarfasTuza_TheStrongChromaticIindexOfGraphs.pdf}{\emph{Ars Combin.}
+\textbf{29B} (1990), 205--211}.
+
+\bibitem{hall} P. Hall, On representatives of subsets.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{J. London Math.
+Soc.} \textbf{10} (1935), no.~1, 26--30}.
+
+\bibitem{hyy} Y. Hao, T. Yang and X. Yu, Strong chromatic index of
+bipartite graphs. \arx{2606.23824}, v2 (2026).
+
+\bibitem{hjk} E. Hurley, R. de Joannis de Verclos and R. J. Kang,
+An improved procedure for colouring graphs of bounded local density.
+\href{https://doi.org/10.19086/aic.2022.7}{\emph{Adv. Comb.}
+(2022), Paper No.~7, 33 pp.}
+
+\bibitem{kang} R. J. Kang, Halfway to the Erd\H{o}s--Ne\v{s}et\v{r}il
+conjecture? Preprint, 26 November 2026.
+\href{https://doi.org/10.5281/zenodo.24545027}{doi:10.5281/zenodo.24545027}.
+
+\bibitem{lf} X. Lu and Y.-D. Feng, Compatibility bounds for strong
+edge-colouring of bipartite graphs. \arx{2612.09046} (2026).
+
+\bibitem{lqys} Z. Lu, C. Qiao, Q. Ying and H. Song, The proof of the
+Faudree--Gy\'arf\'as--Schelp--Tuza conjecture. \arx{2611.38638} (2026).
+
+\bibitem{lyz} R. Luo, G. Yu and X. Zhou, The Brualdi--Quinn conjecture
+on strong edge-coloring holds fractionally and asymptotically.
+\arx{2611.10883} (2026).
+
+\bibitem{mahdian} M. Mahdian, The strong chromatic index of
+\(C_4\)-free graphs.
+\href{https://doi.org/10.1002/1098-2418(200010/12)17:3/4\%3C357::AID-RSA9\%3E3.0.CO;2-Y}{\emph{Random
+Structures Algorithms} \textbf{17} (2000), nos.~3--4, 357--375}.
+
+\bibitem{wang} R. Wang, Strong edge coloring via random star forests.
+\arx{2612.02357} (2026).
+\end{thebibliography}
+\end{document}
